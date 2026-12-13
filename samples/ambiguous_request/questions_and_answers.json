@@ -1,0 +1,15 @@
+[
+  {
+    "round_number": 1,
+    "questions": [
+      "What specific engineering discipline or specialization are you looking for (e.g., Software, Civil, Mechanical)?",
+      "Do you have a target city or region in Texas, such as Austin, Dallas, or Houston, or is this position remote?"
+    ],
+    "answers": [
+      "Software Engineer.",
+      "Austin, Texas.",
+      "Mid-level."
+    ],
+    "is_sufficient": true
+  }
+]

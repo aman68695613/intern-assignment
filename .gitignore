@@ -1,0 +1,30 @@
+# Python & uv
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Local checkpoints & temporary outputs
+*.db
+*.sqlite
+*.sqlite3
+checkpoints/
+.langgraph_api/
+tmp/
+.DS_Store
+Thumbs.db
+
+# Confidential assessment materials
+*assessment*.pdf
+*fellowship*.pdf
+*.pdf

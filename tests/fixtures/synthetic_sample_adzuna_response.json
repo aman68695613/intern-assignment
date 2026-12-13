@@ -1,0 +1,32 @@
+{
+  "_note": "Synthetic offline test fixture only — NOT live Adzuna API output.",
+  "count": 2,
+  "results": [
+    {
+      "id": "synthetic-1001",
+      "title": "Data Analyst",
+      "company": { "display_name": "Synthetic Analytics Co" },
+      "location": { "display_name": "Bangalore" },
+      "description": "Synthetic test job posting requiring SQL, Python, Postgres, and Tableau. AWS is a plus.",
+      "created": "2026-12-10T10:00:00Z",
+      "salary_min": 900000,
+      "salary_max": 1200000,
+      "salary_is_predicted": "0",
+      "contract_time": "full_time",
+      "redirect_url": "https://example.com/synthetic/1001"
+    },
+    {
+      "id": "synthetic-1002",
+      "title": "Senior Data Analyst",
+      "company": { "display_name": "Synthetic Insights Ltd" },
+      "location": { "display_name": "Bangalore" },
+      "description": "Synthetic test job posting requiring SQL, PowerBI, and Python for product analytics.",
+      "created": "2026-12-11T10:00:00Z",
+      "salary_min": 1300000,
+      "salary_max": 1700000,
+      "salary_is_predicted": "0",
+      "contract_time": "full_time",
+      "redirect_url": "https://example.com/synthetic/1002"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+[project]
+name = "talentscout-ai"
+version = "0.1.0"
+description = "Evidence-backed Talent Market Scout Agent built with LangGraph, LangChain, and Adzuna"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.168.0",
+    "httpx>=0.29.0",
+    "langchain>=1.6.0",
+    "langchain-google-genai>=4.6.0",
+    "langgraph>=1.3.3",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.4",
+    "streamlit>=1.68.0",
+    "uvicorn>=0.56.0",
+]
+
+[dependency-groups]
+dev = [
+    "langgraph-cli[inmem]>=0.5.1",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.7",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+markers = [
+    "live: opt-in live integration smoke tests requiring real API keys",
+]
+addopts = "-m 'not live'"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]

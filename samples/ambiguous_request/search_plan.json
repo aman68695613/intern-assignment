@@ -1,0 +1,23 @@
+{
+  "primary_title": "Software Engineer",
+  "title_variants": [
+    "Software Developer",
+    "Full Stack Engineer",
+    "Backend Engineer"
+  ],
+  "location": "Austin, Texas",
+  "country_code": "us",
+  "max_days_old": 30,
+  "target_postings": 100,
+  "min_relevant_postings": 30,
+  "filters": {
+    "seniority": "Mid-level"
+  },
+  "assumptions": [
+    "Mid-level seniority is required per query criteria.",
+    "Default recency is set to 30 days.",
+    "Unspecified work arrangement defaults to accepting all work modes."
+  ],
+  "broadening_reason": null,
+  "revision": 1
+}

@@ -1,0 +1,20 @@
+{
+  "primary_title": "Data Analyst",
+  "title_variants": [
+    "Business Intelligence Analyst",
+    "Data Analytics Specialist",
+    "BI Analyst"
+  ],
+  "location": "Bangalore",
+  "country_code": "in",
+  "max_days_old": 30,
+  "target_postings": 100,
+  "min_relevant_postings": 30,
+  "filters": {},
+  "assumptions": [
+    "Seniority is unspecified, including all experience levels from entry to senior.",
+    "Work arrangement is unspecified, including on-site, hybrid, and remote roles in Bangalore."
+  ],
+  "broadening_reason": null,
+  "revision": 1
+}

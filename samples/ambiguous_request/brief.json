@@ -1,0 +1,508 @@
+{
+  "role": "Software Engineer",
+  "location": "Austin, Texas",
+  "country_code": "us",
+  "executive_summary": "The Software Engineer hiring market in Austin, Texas exhibits a competitive directional outlook driven by strong posting-side demand across 54 unique employers with 91 active postings. Over half of all job advertisements (50.5%) were published within the past 7 days, reflecting rapid hiring velocity led by employers like Elastic and Oracle Corporation. Base salaries center around a median of $156,100 USD annually, with core engineering skills in C++, Java, Linux, and Python seeing the highest demand.",
+  "statistics": {
+    "demand": {
+      "api_reported_max_count": 1031,
+      "raw_fetched_count": 100,
+      "duplicate_count": 2,
+      "excluded_irrelevant_count": 7,
+      "unique_relevant_count": 91,
+      "analyzed_relevant_count": 91,
+      "posted_last_7_days": 46,
+      "posted_last_7_days_pct": 50.5,
+      "posted_last_14_days": 69,
+      "posted_last_14_days_pct": 75.8,
+      "unique_employers_count": 54,
+      "top_employers": [
+        {
+          "name": "Elastic",
+          "count": 12,
+          "percentage": 13.2
+        },
+        {
+          "name": "Oracle Corporation",
+          "count": 5,
+          "percentage": 5.5
+        },
+        {
+          "name": "Emerson",
+          "count": 4,
+          "percentage": 4.4
+        },
+        {
+          "name": "Charles Schwab",
+          "count": 3,
+          "percentage": 3.3
+        },
+        {
+          "name": "Procore",
+          "count": 3,
+          "percentage": 3.3
+        },
+        {
+          "name": "Q2 Software",
+          "count": 3,
+          "percentage": 3.3
+        },
+        {
+          "name": "IBM",
+          "count": 2,
+          "percentage": 2.2
+        },
+        {
+          "name": "Jobot",
+          "count": 2,
+          "percentage": 2.2
+        }
+      ],
+      "title_distribution": [
+        {
+          "name": "Software Engineer",
+          "count": 56,
+          "percentage": 61.5
+        },
+        {
+          "name": "Software Engineering",
+          "count": 35,
+          "percentage": 38.5
+        }
+      ],
+      "location_distribution": [
+        {
+          "name": "Austin, Travis County",
+          "count": 38,
+          "percentage": 41.8
+        },
+        {
+          "name": "Bee Cave, Travis County",
+          "count": 33,
+          "percentage": 36.3
+        },
+        {
+          "name": "Tarrytown, Travis County",
+          "count": 14,
+          "percentage": 15.4
+        },
+        {
+          "name": "Balcones, Travis County",
+          "count": 3,
+          "percentage": 3.3
+        },
+        {
+          "name": "Sprinkle, Travis County",
+          "count": 2,
+          "percentage": 2.2
+        },
+        {
+          "name": "Travis Heights, Travis County",
+          "count": 1,
+          "percentage": 1.1
+        }
+      ]
+    },
+    "compensation": {
+      "target_currency": "USD",
+      "target_period": "annual",
+      "median": 156100.0,
+      "p25": 122000.0,
+      "p75": 178250.0,
+      "disclosed_count": 16,
+      "disclosure_rate_pct": 17.6,
+      "usable_disclosed_count": 16,
+      "predicted_excluded_count": 75,
+      "predicted_median": 147228.38,
+      "excluded_incompatible_count": 0,
+      "exclusion_reasons": [],
+      "methodology_notes": [
+        "Representative posting salary uses the midpoint when both salary_min and salary_max are present.",
+        "Percentiles (P25, median, P75) are computed across pooled posting-level annual records.",
+        "Hourly full-time roles are annualized using 2080 hours/year; part-time and contract hourly roles are excluded.",
+        "Provider-predicted salaries are excluded from employer-disclosed compensation statistics."
+      ],
+      "fx_provenance": null
+    },
+    "top_skills": [
+      {
+        "skill": "C++",
+        "posting_count": 6,
+        "percentage": 6.6,
+        "required_count": 6,
+        "preferred_count": 0,
+        "supporting_posting_ids": [
+          "adzuna:us:5988076392",
+          "adzuna:us:5989975507",
+          "adzuna:us:5989978241",
+          "adzuna:us:5993735106",
+          "adzuna:us:5994422570",
+          "adzuna:us:5998967840"
+        ]
+      },
+      {
+        "skill": "Java",
+        "posting_count": 5,
+        "percentage": 5.5,
+        "required_count": 5,
+        "preferred_count": 0,
+        "supporting_posting_ids": [
+          "adzuna:us:5989972318",
+          "adzuna:us:5991300544",
+          "adzuna:us:5991317895",
+          "adzuna:us:5996234281",
+          "adzuna:us:5998545109"
+        ]
+      },
+      {
+        "skill": "Linux",
+        "posting_count": 4,
+        "percentage": 4.4,
+        "required_count": 4,
+        "preferred_count": 0,
+        "supporting_posting_ids": [
+          "adzuna:us:5969231065",
+          "adzuna:us:5989978241",
+          "adzuna:us:5993735106",
+          "adzuna:us:5994422570"
+        ]
+      },
+      {
+        "skill": "Python",
+        "posting_count": 4,
+        "percentage": 4.4,
+        "required_count": 4,
+        "preferred_count": 0,
+        "supporting_posting_ids": [
+          "adzuna:us:5989975507",
+          "adzuna:us:5989978241",
+          "adzuna:us:5992379691",
+          "adzuna:us:5993735106"
+        ]
+      },
+      {
+        "skill": "C",
+        "posting_count": 3,
+        "percentage": 3.3,
+        "required_count": 3,
+        "preferred_count": 0,
+        "supporting_posting_ids": [
+          "adzuna:us:5989975507",
+          "adzuna:us:5989978241",
+          "adzuna:us:5993735106"
+        ]
+      },
+      {
+        "skill": "4G LTE",
+        "posting_count": 2,
+        "percentage": 2.2,
+        "required_count": 2,
+        "preferred_count": 0,
+        "supporting_posting_ids": [
+          "adzuna:us:5989975507",
+          "adzuna:us:5993735106"
+        ]
+      },
+      {
+        "skill": "5G NR",
+        "posting_count": 2,
+        "percentage": 2.2,
+        "required_count": 2,
+        "preferred_count": 0,
+        "supporting_posting_ids": [
+          "adzuna:us:5989975507",
+          "adzuna:us:5993735106"
+        ]
+      },
+      {
+        "skill": "Elasticsearch",
+        "posting_count": 2,
+        "percentage": 2.2,
+        "required_count": 2,
+        "preferred_count": 0,
+        "supporting_posting_ids": [
+          "adzuna:us:5993502432",
+          "adzuna:us:5993502929"
+        ]
+      },
+      {
+        "skill": "Google Cloud",
+        "posting_count": 2,
+        "percentage": 2.2,
+        "required_count": 2,
+        "preferred_count": 0,
+        "supporting_posting_ids": [
+          "adzuna:us:5998545109",
+          "adzuna:us:5998555187"
+        ]
+      },
+      {
+        "skill": "Lucene",
+        "posting_count": 2,
+        "percentage": 2.2,
+        "required_count": 2,
+        "preferred_count": 0,
+        "supporting_posting_ids": [
+          "adzuna:us:5993502432",
+          "adzuna:us:5993502929"
+        ]
+      },
+      {
+        "skill": "TypeScript",
+        "posting_count": 2,
+        "percentage": 2.2,
+        "required_count": 2,
+        "preferred_count": 0,
+        "supporting_posting_ids": [
+          "adzuna:us:5975947797",
+          "adzuna:us:5992379691"
+        ]
+      },
+      {
+        "skill": "React",
+        "posting_count": 2,
+        "percentage": 2.2,
+        "required_count": 1,
+        "preferred_count": 1,
+        "supporting_posting_ids": [
+          "adzuna:us:5974777505",
+          "adzuna:us:5989972318"
+        ]
+      },
+      {
+        "skill": "3GPP",
+        "posting_count": 1,
+        "percentage": 1.1,
+        "required_count": 1,
+        "preferred_count": 0,
+        "supporting_posting_ids": [
+          "adzuna:us:5989975507"
+        ]
+      },
+      {
+        "skill": "Android",
+        "posting_count": 1,
+        "percentage": 1.1,
+        "required_count": 1,
+        "preferred_count": 0,
+        "supporting_posting_ids": [
+          "adzuna:us:5969231065"
+        ]
+      },
+      {
+        "skill": "GraphQL",
+        "posting_count": 1,
+        "percentage": 1.1,
+        "required_count": 1,
+        "preferred_count": 0,
+        "supporting_posting_ids": [
+          "adzuna:us:5974777505"
+        ]
+      }
+    ],
+    "demand_confidence": "High",
+    "compensation_confidence": "Medium",
+    "skills_confidence": "High",
+    "failed_batches_count": 0,
+    "total_batches_count": 3
+  },
+  "insights": [
+    {
+      "dimension": "Employer Demand & Market Velocity",
+      "finding": "Demand is highly active across 54 unique employers representing 91 analyzed postings, with 50.5% (46 postings) listed within the last 7 days and 75.8% within 14 days.",
+      "confidence": "High",
+      "supporting_postings": 91,
+      "denominator": 91,
+      "evidence": [
+        {
+          "posting_id": "adzuna:us:5991432036",
+          "title": "Principal Platform Software Engineer",
+          "employer": "Oracle Corporation",
+          "source_url": "https://www.adzuna.com/land/ad/5991432036?se=doC1DMv28RGKs5293zvzEg&utm_medium=api&utm_source=25bb75ed&v=591AB016A22C44652C728ECA590E70877C87090B",
+          "excerpt": "Job Description We are looking for a Principal Platform Software Engineer to help advance the Agent Platform within NetSuite Foundation AI. You will build shared capabilities that "
+        },
+        {
+          "posting_id": "adzuna:us:5993502432",
+          "title": "Principal Software Engineer - Search Infra",
+          "employer": "Elastic",
+          "source_url": "https://www.adzuna.com/land/ad/5993502432?se=doC1DMv28RGKs5293zvzEg&utm_medium=api&utm_source=25bb75ed&v=143F062D15A00E37DEAE033D9EA211AF161881F6",
+          "excerpt": "Were looking for a Principal Software Engineer to join the Elasticsearch - Search Infra team. This globally-distributed team of experienced engineers focuses on delivering a robust"
+        }
+      ],
+      "caveat": "Posting volume reflects active employer requisitions on the job board side and does not measure candidate pool availability, applicant quality, or time-to-fill."
+    },
+    {
+      "dimension": "Required Technical Skills",
+      "finding": "C++ leads required technical skills present in 6.6% of postings (6 postings), followed by Java at 5.5% (5 postings), and Linux and Python tied at 4.4% (4 postings each).",
+      "confidence": "High",
+      "supporting_postings": 6,
+      "denominator": 91,
+      "evidence": [
+        {
+          "posting_id": "adzuna:us:5989975507",
+          "title": "Wireless Software Engineer",
+          "employer": "Congensys Corp.",
+          "source_url": "https://www.adzuna.com/land/ad/5989975507?se=doC1DMv28RGKs5293zvzEg&utm_medium=api&utm_source=25bb75ed&v=91BA12CB8BF56908C76BBE14509DDDABC0A4688E",
+          "excerpt": "We're Hiring: Wireless Software Engineer Locations: Austin, TX | Cupertino, CA | San Diego, CA | Los Angeles, CA | Redmond, WA Employment Type: W2 Only Interested candidates: Job O"
+        },
+        {
+          "posting_id": "adzuna:us:5993735106",
+          "title": "Wireless Software Engineer",
+          "employer": "SIGNin Solutions Inc.",
+          "source_url": "https://www.adzuna.com/land/ad/5993735106?se=doC1DMv28RGKs5293zvzEg&utm_medium=api&utm_source=25bb75ed&v=C32B515D653F5867B22031DD6F359542E21D593B",
+          "excerpt": "Role - Wireless Software Engineer Locations: Austin TX, Cupertino CA, San Diego CA, Los Angeles CA, Redmond WA. Required Qualifications \u2022 Bachelor's or Master's degree in Computer "
+        },
+        {
+          "posting_id": "adzuna:us:5989978241",
+          "title": "Wireless Software Engineer",
+          "employer": "Rapsys Technologies",
+          "source_url": "https://www.adzuna.com/land/ad/5989978241?se=doC1DMv28RGKs5293zvzEg&utm_medium=api&utm_source=25bb75ed&v=C4BF270DDF0C38184876F591398B439EE3CED0D8",
+          "excerpt": "What You'll Do Design, develop, and enhance software features within wireless communication systems and protocol stacks. \u2022 Develop production-quality software in C/C++ and Python f"
+        },
+        {
+          "posting_id": "adzuna:us:5994422570",
+          "title": "Principal Software Engineer",
+          "employer": "Jobot",
+          "source_url": "https://www.adzuna.com/land/ad/5994422570?se=doC1DMv28RGKs5293zvzEg&utm_medium=api&utm_source=25bb75ed&v=63B44792F286656440A774E891C2791392ECF23C",
+          "excerpt": "Algorithms - Data Structure - 200M Daily Transactions This Jobot Job is hosted by: Chuck Wirtz Are you a fit? Easy Apply now by clicking the \"Quick Apply\" button and sending us you"
+        },
+        {
+          "posting_id": "adzuna:us:5996234281",
+          "title": "Java Software Engineer",
+          "employer": "Charles Schwab",
+          "source_url": "https://www.adzuna.com/land/ad/5996234281?se=doC1DMv28RGKs5293zvzEg&utm_medium=api&utm_source=25bb75ed&v=6B23EBF7B3E6CA10ED4D4CC0117ACDF812452A3F",
+          "excerpt": "At Schwab, you\u2019re empowered to make an impact on your career. Here, innovative thought meets creative problem solving, helping us challenge the status quo and transform the finance"
+        }
+      ],
+      "caveat": null
+    },
+    {
+      "dimension": "Compensation Distribution",
+      "finding": "Disclosed annual compensation ranges from a 25th percentile of $122,000 to a 75th percentile of $178,250, with a median annual salary of $156,100 USD.",
+      "confidence": "Medium",
+      "supporting_postings": 16,
+      "denominator": 91,
+      "evidence": [],
+      "caveat": "Compensation figures are based on 16 postings with employer-disclosed salaries (17.6% disclosure rate); 75 postings without explicit disclosed salary data were excluded."
+    }
+  ],
+  "recommendations": {
+    "suggested_job_title": "Software Engineer",
+    "suggested_salary_min": 122000.0,
+    "suggested_salary_max": 178250.0,
+    "salary_currency": "USD",
+    "salary_period": "annual",
+    "salary_rationale": "The target salary range of $122,000 (P25) to $178,250 (P75) is grounded in the 16 usable disclosed compensation listings in Austin, Texas, centering on a median of $156,100 USD.",
+    "top_skills_to_lead": [
+      "C++",
+      "Java",
+      "Linux",
+      "Python"
+    ],
+    "recruiting_recommendations": [
+      "Lead sourcing efforts with explicit requirements for C++ and Java to match top regional employer demand.",
+      "Benchmark offer packages around the $156,100 annual median salary to remain competitive against active hiring drives from local employers like Elastic and Oracle Corporation.",
+      "Act quickly on candidate engagement given that 50.5% of total postings were created within the last 7 days."
+    ]
+  },
+  "hiring_outlook": {
+    "label": "Competitive",
+    "confidence": "High",
+    "reason": "Active employer demand across 54 organizations (91 unique relevant postings) indicates competing active requisitions.",
+    "uncertainty_disclosure": "Directional indicator based solely on posting-side demand signals; job advertisements do not measure active candidate supply, applicant quality, or actual time-to-hire.",
+    "is_directional_posting_side": true
+  },
+  "run_notes": {
+    "original_request": "Engineer, Texas",
+    "clarifications": [
+      {
+        "round_number": 1,
+        "questions": [
+          "What specific engineering discipline or specialization are you looking for (e.g., Software, Civil, Mechanical)?",
+          "Do you have a target city or region in Texas, such as Austin, Dallas, or Houston, or is this position remote?"
+        ],
+        "answers": [
+          "Software Engineer.",
+          "Austin, Texas.",
+          "Mid-level."
+        ],
+        "is_sufficient": true
+      }
+    ],
+    "search_plan": {
+      "primary_title": "Software Engineer",
+      "title_variants": [
+        "Software Developer",
+        "Full Stack Engineer",
+        "Backend Engineer"
+      ],
+      "location": "Austin, Texas",
+      "country_code": "us",
+      "max_days_old": 30,
+      "target_postings": 100,
+      "min_relevant_postings": 30,
+      "filters": {
+        "seniority": "Mid-level"
+      },
+      "assumptions": [
+        "Mid-level seniority is required per query criteria.",
+        "Default recency is set to 30 days.",
+        "Unspecified work arrangement defaults to accepting all work modes."
+      ],
+      "broadening_reason": null,
+      "revision": 1
+    },
+    "search_attempts": [
+      {
+        "attempt_number": 1,
+        "query_title": "Software Engineer",
+        "location": "Austin, Texas",
+        "country_code": "us",
+        "page": 1,
+        "max_days_old": 30,
+        "api_reported_count": 1031,
+        "fetched_count": 50,
+        "new_unique_count": 50,
+        "status": "ok",
+        "error_message": null,
+        "broadening_reason": null,
+        "timestamp": "2026-12-13T07:58:54.068781+00:00"
+      },
+      {
+        "attempt_number": 2,
+        "query_title": "Software Engineer",
+        "location": "Austin, Texas",
+        "country_code": "us",
+        "page": 2,
+        "max_days_old": 30,
+        "api_reported_count": 1031,
+        "fetched_count": 50,
+        "new_unique_count": 50,
+        "status": "ok",
+        "error_message": null,
+        "broadening_reason": null,
+        "timestamp": "2026-12-13T07:59:02.709518+00:00"
+      }
+    ],
+    "raw_postings_count": 100,
+    "duplicate_postings_count": 2,
+    "excluded_postings_count": 7,
+    "unique_relevant_postings_count": 91,
+    "analyzed_postings_count": 91,
+    "failed_batches_count": 0,
+    "exclusions_summary": [],
+    "assumptions": [
+      "Mid-level seniority is required per query criteria.",
+      "Default recency is set to 30 days.",
+      "Unspecified work arrangement defaults to accepting all work modes."
+    ],
+    "data_source": "Adzuna Jobs API",
+    "collection_timestamp": "2026-12-13T07:59:44.404081+00:00",
+    "failures_and_warnings": [],
+    "data_quality_limitations": [
+      "Low employer salary disclosure rate (17.6%).",
+      "Adzuna postings reflect active advertised demand, not candidate supply."
+    ],
+    "is_deterministic_fallback": false
+  }
+}

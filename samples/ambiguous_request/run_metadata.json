@@ -1,0 +1,45 @@
+{
+  "thread_id": "5ed8017dc8324ef898ca7019cd36e39c",
+  "status": "completed",
+  "data_source": "Adzuna Jobs API",
+  "collection_timestamp": "2026-12-13T07:59:44.404081+00:00",
+  "search_attempts": [
+    {
+      "attempt_number": 1,
+      "query_title": "Software Engineer",
+      "location": "Austin, Texas",
+      "country_code": "us",
+      "page": 1,
+      "max_days_old": 30,
+      "api_reported_count": 1031,
+      "fetched_count": 50,
+      "new_unique_count": 50,
+      "status": "ok",
+      "error_message": null,
+      "broadening_reason": null,
+      "timestamp": "2026-12-13T07:58:54.068781+00:00"
+    },
+    {
+      "attempt_number": 2,
+      "query_title": "Software Engineer",
+      "location": "Austin, Texas",
+      "country_code": "us",
+      "page": 2,
+      "max_days_old": 30,
+      "api_reported_count": 1031,
+      "fetched_count": 50,
+      "new_unique_count": 50,
+      "status": "ok",
+      "error_message": null,
+      "broadening_reason": null,
+      "timestamp": "2026-12-13T07:59:02.709518+00:00"
+    }
+  ],
+  "raw_postings_count": 100,
+  "duplicate_postings_count": 2,
+  "excluded_postings_count": 7,
+  "unique_relevant_postings_count": 91,
+  "analyzed_postings_count": 91,
+  "warnings": [],
+  "errors": []
+}

@@ -1,0 +1,544 @@
+{
+  "role": "Data Analyst",
+  "location": "Bangalore",
+  "country_code": "in",
+  "executive_summary": "The Data Analyst market in Bangalore shows competitive posting activity across 48 unique organizations, with 72.4% of analyzed requisitions posted in the last 14 days. Core demand is centered around standard Data Analyst titles (84.5%) requiring core technical competencies in SQL, Power BI, and analytics. This assessment reflects directional posting-side hiring demand and does not measure candidate talent supply or active applicant volumes.",
+  "statistics": {
+    "demand": {
+      "api_reported_max_count": 201,
+      "raw_fetched_count": 136,
+      "duplicate_count": 2,
+      "excluded_irrelevant_count": 76,
+      "unique_relevant_count": 58,
+      "analyzed_relevant_count": 58,
+      "posted_last_7_days": 21,
+      "posted_last_7_days_pct": 36.2,
+      "posted_last_14_days": 42,
+      "posted_last_14_days_pct": 72.4,
+      "unique_employers_count": 48,
+      "top_employers": [
+        {
+          "name": "Eurofins GSC IT DC",
+          "count": 4,
+          "percentage": 6.9
+        },
+        {
+          "name": "TE Connectivity",
+          "count": 3,
+          "percentage": 5.2
+        },
+        {
+          "name": "Smiths Detection",
+          "count": 2,
+          "percentage": 3.4
+        },
+        {
+          "name": "ascendion",
+          "count": 2,
+          "percentage": 3.4
+        },
+        {
+          "name": "Target",
+          "count": 2,
+          "percentage": 3.4
+        },
+        {
+          "name": "Euromonitor",
+          "count": 2,
+          "percentage": 3.4
+        },
+        {
+          "name": "Finastra Technology",
+          "count": 2,
+          "percentage": 3.4
+        },
+        {
+          "name": "India\u2019s first online school",
+          "count": 1,
+          "percentage": 1.7
+        }
+      ],
+      "title_distribution": [
+        {
+          "name": "Data Analyst",
+          "count": 49,
+          "percentage": 84.5
+        },
+        {
+          "name": "Business Intelligence Analyst",
+          "count": 7,
+          "percentage": 12.1
+        },
+        {
+          "name": "Business Analyst / Data Analyst",
+          "count": 1,
+          "percentage": 1.7
+        },
+        {
+          "name": "Data Analytics",
+          "count": 1,
+          "percentage": 1.7
+        }
+      ],
+      "location_distribution": [
+        {
+          "name": "Bangalore, Karnataka",
+          "count": 53,
+          "percentage": 91.4
+        },
+        {
+          "name": "Richmond Town, Bangalore",
+          "count": 2,
+          "percentage": 3.4
+        },
+        {
+          "name": "Indiranagar, Bangalore",
+          "count": 1,
+          "percentage": 1.7
+        },
+        {
+          "name": "Ramakrishna Hegde Nagar, Bangalore",
+          "count": 1,
+          "percentage": 1.7
+        },
+        {
+          "name": "Koramangala, Bangalore",
+          "count": 1,
+          "percentage": 1.7
+        }
+      ]
+    },
+    "compensation": {
+      "target_currency": "INR",
+      "target_period": "annual",
+      "median": 1475000.0,
+      "p25": 1187500.0,
+      "p75": 1575000.0,
+      "disclosed_count": 6,
+      "disclosure_rate_pct": 10.3,
+      "usable_disclosed_count": 6,
+      "predicted_excluded_count": 0,
+      "predicted_median": null,
+      "excluded_incompatible_count": 0,
+      "exclusion_reasons": [],
+      "methodology_notes": [
+        "Representative posting salary uses the midpoint when both salary_min and salary_max are present.",
+        "Percentiles (P25, median, P75) are computed across pooled posting-level annual records.",
+        "Hourly full-time roles are annualized using 2080 hours/year; part-time and contract hourly roles are excluded.",
+        "Provider-predicted salaries are excluded from employer-disclosed compensation statistics."
+      ],
+      "fx_provenance": null
+    },
+    "top_skills": [
+      {
+        "skill": "SQL",
+        "posting_count": 5,
+        "percentage": 8.6,
+        "required_count": 5,
+        "preferred_count": 0,
+        "supporting_posting_ids": [
+          "adzuna:in:5983734064",
+          "adzuna:in:5987239994",
+          "adzuna:in:5993596793",
+          "adzuna:in:5996767200",
+          "adzuna:in:6000805227"
+        ]
+      },
+      {
+        "skill": "AI",
+        "posting_count": 3,
+        "percentage": 5.2,
+        "required_count": 3,
+        "preferred_count": 0,
+        "supporting_posting_ids": [
+          "adzuna:in:5965395340",
+          "adzuna:in:5988869388",
+          "adzuna:in:5988869393"
+        ]
+      },
+      {
+        "skill": "analytics",
+        "posting_count": 3,
+        "percentage": 5.2,
+        "required_count": 3,
+        "preferred_count": 0,
+        "supporting_posting_ids": [
+          "adzuna:in:5987835937",
+          "adzuna:in:5989786317",
+          "adzuna:in:5996255177"
+        ]
+      },
+      {
+        "skill": "Data Analytics",
+        "posting_count": 3,
+        "percentage": 5.2,
+        "required_count": 3,
+        "preferred_count": 0,
+        "supporting_posting_ids": [
+          "adzuna:in:5988869388",
+          "adzuna:in:5988869393",
+          "adzuna:in:6000805227"
+        ]
+      },
+      {
+        "skill": "Power BI",
+        "posting_count": 3,
+        "percentage": 5.2,
+        "required_count": 3,
+        "preferred_count": 0,
+        "supporting_posting_ids": [
+          "adzuna:in:5983734064",
+          "adzuna:in:5987239994",
+          "adzuna:in:5996767200"
+        ]
+      },
+      {
+        "skill": "reporting",
+        "posting_count": 3,
+        "percentage": 5.2,
+        "required_count": 3,
+        "preferred_count": 0,
+        "supporting_posting_ids": [
+          "adzuna:in:5987835937",
+          "adzuna:in:5989786317",
+          "adzuna:in:5996255177"
+        ]
+      },
+      {
+        "skill": "Automation",
+        "posting_count": 2,
+        "percentage": 3.4,
+        "required_count": 2,
+        "preferred_count": 0,
+        "supporting_posting_ids": [
+          "adzuna:in:5975254354",
+          "adzuna:in:6000805227"
+        ]
+      },
+      {
+        "skill": "Business Intelligence",
+        "posting_count": 2,
+        "percentage": 3.4,
+        "required_count": 2,
+        "preferred_count": 0,
+        "supporting_posting_ids": [
+          "adzuna:in:5988869388",
+          "adzuna:in:5988869393"
+        ]
+      },
+      {
+        "skill": "dashboard development",
+        "posting_count": 2,
+        "percentage": 3.4,
+        "required_count": 2,
+        "preferred_count": 0,
+        "supporting_posting_ids": [
+          "adzuna:in:5992088766",
+          "adzuna:in:5993036576"
+        ]
+      },
+      {
+        "skill": "Data Science",
+        "posting_count": 2,
+        "percentage": 3.4,
+        "required_count": 2,
+        "preferred_count": 0,
+        "supporting_posting_ids": [
+          "adzuna:in:5975254354",
+          "adzuna:in:5996252513"
+        ]
+      },
+      {
+        "skill": "enterprise data quality",
+        "posting_count": 2,
+        "percentage": 3.4,
+        "required_count": 2,
+        "preferred_count": 0,
+        "supporting_posting_ids": [
+          "adzuna:in:5987835937",
+          "adzuna:in:5989786317"
+        ]
+      },
+      {
+        "skill": "front-end development",
+        "posting_count": 2,
+        "percentage": 3.4,
+        "required_count": 2,
+        "preferred_count": 0,
+        "supporting_posting_ids": [
+          "adzuna:in:5992088766",
+          "adzuna:in:5993036576"
+        ]
+      },
+      {
+        "skill": "governance",
+        "posting_count": 2,
+        "percentage": 3.4,
+        "required_count": 2,
+        "preferred_count": 0,
+        "supporting_posting_ids": [
+          "adzuna:in:5987835937",
+          "adzuna:in:5989786317"
+        ]
+      },
+      {
+        "skill": "Python",
+        "posting_count": 2,
+        "percentage": 3.4,
+        "required_count": 2,
+        "preferred_count": 0,
+        "supporting_posting_ids": [
+          "adzuna:in:5993596793",
+          "adzuna:in:6000805227"
+        ]
+      },
+      {
+        "skill": "AI-enabled analytics",
+        "posting_count": 1,
+        "percentage": 1.7,
+        "required_count": 1,
+        "preferred_count": 0,
+        "supporting_posting_ids": [
+          "adzuna:in:5985833675"
+        ]
+      }
+    ],
+    "demand_confidence": "Medium",
+    "compensation_confidence": "Low",
+    "skills_confidence": "Medium",
+    "failed_batches_count": 0,
+    "total_batches_count": 3
+  },
+  "insights": [
+    {
+      "dimension": "Hiring Demand & Dynamics",
+      "finding": "Active demand is distributed across 48 employers, with 36.2% of postings listed within the last 7 days and 72.4% within the last 14 days.",
+      "confidence": "Medium",
+      "supporting_postings": 58,
+      "denominator": 58,
+      "evidence": [
+        {
+          "posting_id": "adzuna:in:5969568911",
+          "title": "Data Analyst",
+          "employer": "Eurofins GSC IT DC",
+          "source_url": "https://www.adzuna.in/details/5969568911?utm_medium=api&utm_source=25bb75ed",
+          "excerpt": "Eurofins IT Solutions India Pvt Ltd (A CMMI Level 3 Company) is a 100% full owned subsidiary of Eurofins."
+        },
+        {
+          "posting_id": "adzuna:in:6002220974",
+          "title": "Data Analyst",
+          "employer": "Target",
+          "source_url": "https://www.adzuna.in/details/6002220974?utm_medium=api&utm_source=25bb75ed",
+          "excerpt": "Join the Data Analytics (DA) team at TII across domains such as Marketing and Digital, Merchandising, Supply Chain and Logistics."
+        }
+      ],
+      "caveat": "Demand indicators reflect job advert postings only and do not measure candidate supply or time-to-hire."
+    },
+    {
+      "dimension": "Core Skill Requirements",
+      "finding": "SQL leads technical requirements (8.6% of postings), followed by Power BI, AI, Data Analytics, and reporting competencies.",
+      "confidence": "Medium",
+      "supporting_postings": 5,
+      "denominator": 58,
+      "evidence": [
+        {
+          "posting_id": "adzuna:in:5983734064",
+          "title": "Data Analyst",
+          "employer": "Smiths Detection",
+          "source_url": "https://www.adzuna.in/details/5983734064?utm_medium=api&utm_source=25bb75ed",
+          "excerpt": "Develop interactive, user-friendly dashboards and reports in Power BI Build effective data models using DAX and Power Query."
+        },
+        {
+          "posting_id": "adzuna:in:5996767200",
+          "title": "Senior Data Analyst",
+          "employer": "Smiths Detection",
+          "source_url": "https://www.adzuna.in/details/5996767200?utm_medium=api&utm_source=25bb75ed",
+          "excerpt": "The Senior Data Analyst is responsible for transforming complex data into actionable business insights, developing scalable reporting solutions."
+        },
+        {
+          "posting_id": "adzuna:in:6000805227",
+          "title": "Data Analyst",
+          "employer": "Kyndryl",
+          "source_url": "https://www.adzuna.in/details/6000805227?utm_medium=api&utm_source=25bb75ed",
+          "excerpt": "We are looking for a Data Analyst with expertise in Risk Analytics, Credit Risk, Data Analytics, and Automation."
+        }
+      ],
+      "caveat": "Skill prevalence counts depend on explicit mentions within posting job descriptions."
+    },
+    {
+      "dimension": "Compensation Transparency",
+      "finding": "Salary disclosure is low at 10.3% (6 of 58 postings), showing a benchmark median of INR 1,475,000 annually among disclosed figures.",
+      "confidence": "Low",
+      "supporting_postings": 6,
+      "denominator": 58,
+      "evidence": [
+        {
+          "posting_id": "adzuna:in:6000805227",
+          "title": "Data Analyst",
+          "employer": "Kyndryl",
+          "source_url": "https://www.adzuna.in/details/6000805227?utm_medium=api&utm_source=25bb75ed",
+          "excerpt": "The role involves analyzing large datasets, developing risk models, and automating reporting."
+        }
+      ],
+      "caveat": "Low disclosure rates limit statistical precision for salary benchmarking."
+    }
+  ],
+  "recommendations": {
+    "suggested_job_title": "Data Analyst",
+    "suggested_salary_min": null,
+    "suggested_salary_max": null,
+    "salary_currency": "INR",
+    "salary_period": "annual",
+    "salary_rationale": "Disclosed salary data is limited to 10.3% of postings (6 out of 58), which is insufficient to establish a reliable binding salary range, though observed midpoints center around an annual median of INR 1,475,000.",
+    "top_skills_to_lead": [
+      "SQL",
+      "Power BI",
+      "AI",
+      "Data Analytics",
+      "Python"
+    ],
+    "recruiting_recommendations": [
+      "Highlight core competencies in SQL, Power BI, and Python prominently in job advertisements to attract qualified analytics talent in Bangalore.",
+      "Incorporate modern capabilities such as AI-enabled analytics and automated dashboarding to differentiate open positions from competing employers.",
+      "Disclose explicit salary ranges in postings to improve applicant conversion given low compensation transparency across regional competitors."
+    ]
+  },
+  "hiring_outlook": {
+    "label": "Competitive",
+    "confidence": "Medium",
+    "reason": "Active employer demand across 48 organizations (58 unique relevant postings) indicates competing active requisitions.",
+    "uncertainty_disclosure": "Directional indicator based solely on posting-side demand signals; job advertisements do not measure active candidate supply, applicant quality, or actual time-to-hire.",
+    "is_directional_posting_side": true
+  },
+  "run_notes": {
+    "original_request": "Data Analyst, Bangalore",
+    "clarifications": [],
+    "search_plan": {
+      "primary_title": "Data Analyst",
+      "title_variants": [
+        "Business Intelligence Analyst",
+        "Data Analytics Specialist",
+        "BI Analyst"
+      ],
+      "location": "Bangalore",
+      "country_code": "in",
+      "max_days_old": 30,
+      "target_postings": 100,
+      "min_relevant_postings": 30,
+      "filters": {},
+      "assumptions": [
+        "Seniority is unspecified, including all experience levels from entry to senior.",
+        "Work arrangement is unspecified, including on-site, hybrid, and remote roles in Bangalore."
+      ],
+      "broadening_reason": null,
+      "revision": 1
+    },
+    "search_attempts": [
+      {
+        "attempt_number": 1,
+        "query_title": "Data Analyst",
+        "location": "Bangalore",
+        "country_code": "in",
+        "page": 1,
+        "max_days_old": 30,
+        "api_reported_count": 201,
+        "fetched_count": 50,
+        "new_unique_count": 50,
+        "status": "ok",
+        "error_message": null,
+        "broadening_reason": null,
+        "timestamp": "2026-12-13T07:57:26.276548+00:00"
+      },
+      {
+        "attempt_number": 2,
+        "query_title": "Business Intelligence Analyst",
+        "location": "Bangalore",
+        "country_code": "in",
+        "page": 1,
+        "max_days_old": 30,
+        "api_reported_count": 16,
+        "fetched_count": 16,
+        "new_unique_count": 15,
+        "status": "ok",
+        "error_message": null,
+        "broadening_reason": null,
+        "timestamp": "2026-12-13T07:57:29.580464+00:00"
+      },
+      {
+        "attempt_number": 3,
+        "query_title": "Data Analytics Specialist",
+        "location": "Bangalore",
+        "country_code": "in",
+        "page": 1,
+        "max_days_old": 30,
+        "api_reported_count": 7,
+        "fetched_count": 7,
+        "new_unique_count": 5,
+        "status": "ok",
+        "error_message": null,
+        "broadening_reason": null,
+        "timestamp": "2026-12-13T07:57:32.137158+00:00"
+      },
+      {
+        "attempt_number": 4,
+        "query_title": "BI Analyst",
+        "location": "Bangalore",
+        "country_code": "in",
+        "page": 1,
+        "max_days_old": 30,
+        "api_reported_count": 30,
+        "fetched_count": 30,
+        "new_unique_count": 28,
+        "status": "ok",
+        "error_message": null,
+        "broadening_reason": null,
+        "timestamp": "2026-12-13T07:57:33.978520+00:00"
+      },
+      {
+        "attempt_number": 5,
+        "query_title": "Data Analyst",
+        "location": "Bangalore",
+        "country_code": "in",
+        "page": 2,
+        "max_days_old": 30,
+        "api_reported_count": 201,
+        "fetched_count": 50,
+        "new_unique_count": 38,
+        "status": "ok",
+        "error_message": null,
+        "broadening_reason": null,
+        "timestamp": "2026-12-13T07:57:39.509034+00:00"
+      }
+    ],
+    "raw_postings_count": 136,
+    "duplicate_postings_count": 2,
+    "excluded_postings_count": 76,
+    "unique_relevant_postings_count": 58,
+    "analyzed_postings_count": 58,
+    "failed_batches_count": 0,
+    "exclusions_summary": [
+      "adzuna:in:5969569058 (Product Owner II (EMEA Shift)- Technology Solutions - SIO, Bengaluru): Posting title does not indicate an analytics/data role",
+      "adzuna:in:5983568755 (Product Owner II): Posting title does not indicate an analytics/data role",
+      "adzuna:in:5994791904 (IND_Manager_Contact Center Ops): No overlap with target role keywords (['analyst', 'analytics', 'bi', 'business', 'data', 'intelligence', 'specialist'])",
+      "adzuna:in:5971227025 (Product Owner II (EMEA Shift)- Technology Solutions - SIO, Bengaluru): No overlap with target role keywords (['analyst', 'analytics', 'bi', 'business', 'data', 'intelligence', 'specialist'])",
+      "adzuna:in:5969966402 (Product Owner II): No overlap with target role keywords (['analyst', 'analytics', 'bi', 'business', 'data', 'intelligence', 'specialist'])",
+      "adzuna:in:5974797440 (Sr. Business Intel Engineer, Customer Shopping and Delivery Experience): Posting title does not indicate an analytics/data role",
+      "adzuna:in:5970266385 (Support Engineer, Global Solutions & Risk Compliance (GSRC)): No overlap with target role keywords (['analyst', 'analytics', 'bi', 'business', 'data', 'intelligence', 'specialist'])",
+      "adzuna:in:5971227393 (Support Engineer, Global Solutions & Risk Compliance (GSRC)): No overlap with target role keywords (['analyst', 'analytics', 'bi', 'business', 'data', 'intelligence', 'specialist'])",
+      "adzuna:in:5988869392 (RPA Consultant): Posting title does not indicate an analytics/data role",
+      "adzuna:in:5988869389 (Senior Digital Solutions Engineer): Posting title does not indicate an analytics/data role"
+    ],
+    "assumptions": [
+      "Seniority is unspecified, including all experience levels from entry to senior.",
+      "Work arrangement is unspecified, including on-site, hybrid, and remote roles in Bangalore."
+    ],
+    "data_source": "Adzuna Jobs API",
+    "collection_timestamp": "2026-12-13T07:58:21.177742+00:00",
+    "failures_and_warnings": [],
+    "data_quality_limitations": [
+      "Low employer salary disclosure rate (10.3%).",
+      "Adzuna postings reflect active advertised demand, not candidate supply."
+    ],
+    "is_deterministic_fallback": false
+  }
+}

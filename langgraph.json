@@ -1,0 +1,7 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "talent_scout": "./app/agents/scout_agent.py:build_studio_graph"
+  },
+  "env": ".env"
+}
