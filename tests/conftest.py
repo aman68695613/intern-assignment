@@ -282,6 +282,7 @@ def make_test_settings(**overrides: Any) -> Settings:
     """Create isolated Settings for offline unit/integration tests."""
     defaults: dict[str, Any] = {
         "google_api_key": "test-google-key",
+        "job_provider": "adzuna",
         "adzuna_app_id": "test-app-id",
         "adzuna_app_key": "test-app-key",
         "adzuna_base_url": "https://api.adzuna.com/v1/api",

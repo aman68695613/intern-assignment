@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import hashlib
+import html
+import re
 import time
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from typing import Any
 from urllib.parse import urlparse
 
@@ -134,6 +136,122 @@ def normalize_adzuna_result(
     )
 
 
+_HTML_TAG_RE = re.compile(r"<[^>]+>")
+_SALARY_RANGE_RE = re.compile(
+    r"([\$£€])?\s*(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)\s*(k)?\s*(?:[-–to]+\s*[\$£€]?\s*(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)\s*(k)?)?",
+    re.IGNORECASE,
+)
+
+
+def _strip_html(raw_html: str) -> str:
+    text = _HTML_TAG_RE.sub(" ", html.unescape(raw_html or ""))
+    return " ".join(text.split())
+
+
+def _parse_salary_text(
+    salary_text: str, default_currency: str
+) -> tuple[float | None, float | None, str | None, SalaryPeriod]:
+    if not salary_text:
+        return None, None, None, "unknown"
+    match = _SALARY_RANGE_RE.search(salary_text)
+    if not match:
+        return None, None, None, "unknown"
+    sym, low_raw, low_k, high_raw, high_k = match.groups()
+    try:
+        low = float(low_raw.replace(",", "")) * (1000.0 if low_k else 1.0)
+        high = float(high_raw.replace(",", "")) * (1000.0 if high_k else 1.0) if high_raw else None
+    except ValueError:
+        return None, None, None, "unknown"
+    if low < 1000 and not low_k and "hour" not in salary_text.lower():
+        return None, None, None, "unknown"
+    currency_map = {"$": "USD", "£": "GBP", "€": "EUR"}
+    currency = currency_map.get(sym or "", default_currency)
+    period = _infer_salary_period(low, high, salary_text)
+    return low, high, currency, period
+
+
+def _normalize_remotive_result(
+    raw: dict[str, Any],
+    *,
+    country: str,
+    collected_at: str,
+    query_tag: str,
+) -> JobPosting | None:
+    title = str(raw.get("title") or "").strip()
+    if not title:
+        return None
+    raw_id = str(raw.get("id") or hashlib.sha256(title.encode("utf-8")).hexdigest()[:12])
+    employer = str(raw.get("company_name") or "Unknown").strip() or "Unknown"
+    location = str(raw.get("candidate_required_location") or "Remote").strip() or "Remote"
+    description = _strip_html(str(raw.get("description") or ""))
+    salary_str = str(raw.get("salary") or "").strip()
+    default_currency = COUNTRY_DEFAULT_CURRENCY.get(country.lower(), "USD")
+    s_min, s_max, s_cur, s_period = _parse_salary_text(salary_str, default_currency)
+    return JobPosting(
+        posting_id=f"remotive:{raw_id}",
+        title=title,
+        employer=employer,
+        location=location,
+        country=country.lower(),
+        description=description[:4000],
+        posting_date=str(raw.get("publication_date")) if raw.get("publication_date") else None,
+        salary_min=s_min,
+        salary_max=s_max,
+        salary_currency=s_cur,
+        salary_period=s_period,
+        salary_is_predicted=False,
+        employment_type=str(raw.get("job_type")) if raw.get("job_type") else None,
+        source_url=str(raw.get("url")) if raw.get("url") else None,
+        source_provider="remotive",
+        collected_at=collected_at,
+        query_tag=query_tag,
+    )
+
+
+def _normalize_arbeitnow_result(
+    raw: dict[str, Any],
+    *,
+    country: str,
+    collected_at: str,
+    query_tag: str,
+) -> JobPosting | None:
+    title = str(raw.get("title") or "").strip()
+    if not title:
+        return None
+    raw_id = str(raw.get("slug") or hashlib.sha256(title.encode("utf-8")).hexdigest()[:12])
+    employer = str(raw.get("company_name") or "Unknown").strip() or "Unknown"
+    location = str(
+        raw.get("location") or ("Remote" if raw.get("remote") else "Unspecified")
+    ).strip()
+    description = _strip_html(str(raw.get("description") or ""))
+    job_types = raw.get("job_types")
+    employment_type = (
+        "_".join(str(t) for t in job_types if t)
+        if isinstance(job_types, list) and job_types
+        else None
+    )
+    created_at = raw.get("created_at")
+    posting_date = (
+        datetime.fromtimestamp(int(created_at), tz=UTC).isoformat()
+        if isinstance(created_at, (int, float))
+        else None
+    )
+    return JobPosting(
+        posting_id=f"arbeitnow:{raw_id}",
+        title=title,
+        employer=employer,
+        location=location,
+        country=country.lower(),
+        description=description[:4000],
+        posting_date=posting_date,
+        employment_type=employment_type,
+        source_url=str(raw.get("url")) if raw.get("url") else None,
+        source_provider="arbeitnow",
+        collected_at=collected_at,
+        query_tag=query_tag,
+    )
+
+
 class AdzunaClient:
     """Bounded, credential-safe HTTP client for the Adzuna Jobs Search API."""
 
@@ -190,6 +308,28 @@ class AdzunaClient:
             raise AdzunaRequestError(f"Page must be between 1 and 20, got {page}.")
         if not (1 <= max_days_old <= 365):
             raise AdzunaRequestError(f"max_days_old must be between 1 and 365, got {max_days_old}.")
+
+        provider = self.settings.job_provider.strip().lower()
+        if provider == "public":
+            return self._search_public_jobs(
+                title=clean_title,
+                location=clean_location,
+                country=clean_country,
+                page=page,
+                max_days_old=max_days_old,
+                attempt_number=attempt_number,
+                broadening_reason=broadening_reason,
+            )
+        if provider == "demo":
+            return self._search_demo_jobs(
+                title=clean_title,
+                location=clean_location,
+                country=clean_country,
+                page=page,
+                max_days_old=max_days_old,
+                attempt_number=attempt_number,
+                broadening_reason=broadening_reason,
+            )
 
         app_id, app_key = self._get_credentials()
         params: dict[str, Any] = {
@@ -339,6 +479,268 @@ class AdzunaClient:
             )
 
         return _error_attempt(last_error or "Unknown Adzuna API error.")
+
+    def _search_public_jobs(
+        self,
+        *,
+        title: str,
+        location: str,
+        country: str,
+        page: int,
+        max_days_old: int,
+        attempt_number: int,
+        broadening_reason: str | None,
+    ) -> tuple[list[JobPosting], SearchAttemptRecord]:
+        """Fallback live job search using no-key public APIs (Remotive + Arbeitnow)."""
+        timestamp = datetime.now(UTC).isoformat()
+        postings: list[JobPosting] = []
+        errors: list[str] = []
+        timeout = self.settings.adzuna_timeout_seconds
+
+        def _get_json(url: str, params: dict[str, Any] | None = None) -> dict[str, Any] | None:
+            if self._external_client is not None:
+                resp = self._external_client.get(url, params=params, timeout=timeout)
+            else:
+                with httpx.Client(timeout=timeout) as client:
+                    resp = client.get(url, params=params)
+            if resp.status_code >= 400:
+                raise httpx.HTTPStatusError(
+                    f"HTTP {resp.status_code}", request=resp.request, response=resp
+                )
+            data = resp.json()
+            return data if isinstance(data, dict) else None
+
+        # 1. Remotive (supports ?search= directly; paginate via slice so page>1 doesn't repeat)
+        try:
+            remotive_data = _get_json(
+                "https://remotive.com/api/remote-jobs",
+                params={"search": title, "limit": 50},
+            )
+            jobs = remotive_data.get("jobs", []) if remotive_data else []
+            if not jobs and " " in title:
+                # Broaden to last token (e.g. "Engineer" from "Software Engineer") if empty
+                remotive_data = _get_json(
+                    "https://remotive.com/api/remote-jobs",
+                    params={"search": title.split()[-1], "limit": 50},
+                )
+                jobs = remotive_data.get("jobs", []) if remotive_data else []
+            if page in (1, 2) and isinstance(jobs, list):
+                tokens = [tok for tok in title.lower().split() if len(tok) > 2]
+                filtered_jobs = [
+                    item
+                    for item in jobs
+                    if isinstance(item, dict)
+                    and (
+                        not tokens
+                        or any(tok in str(item.get("title", "")).lower() for tok in tokens)
+                    )
+                ]
+                if not filtered_jobs:
+                    filtered_jobs = [item for item in jobs if isinstance(item, dict)]
+                slice_jobs = filtered_jobs[:25] if page == 1 else filtered_jobs[25:50]
+                for item in slice_jobs:
+                    norm = _normalize_remotive_result(
+                        item, country=country, collected_at=timestamp, query_tag=title
+                    )
+                    if norm is not None:
+                        postings.append(norm)
+        except Exception as exc:
+            errors.append(f"Remotive error: {exc}")
+
+        # 2. Arbeitnow (paginated public board; filter by title keywords)
+        try:
+            arbeitnow_data = _get_json(
+                "https://www.arbeitnow.com/api/job-board-api",
+                params={"page": page},
+            )
+            items = arbeitnow_data.get("data", []) if arbeitnow_data else []
+            tokens = [tok for tok in title.lower().split() if len(tok) > 2]
+            if isinstance(items, list):
+                for item in items:
+                    if not isinstance(item, dict):
+                        continue
+                    haystack = f"{item.get('title', '')} {item.get('description', '')}".lower()
+                    if not tokens or any(tok in haystack for tok in tokens):
+                        norm = _normalize_arbeitnow_result(
+                            item, country=country, collected_at=timestamp, query_tag=title
+                        )
+                        if norm is not None:
+                            postings.append(norm)
+        except Exception as exc:
+            errors.append(f"Arbeitnow error: {exc}")
+
+        if not postings and errors:
+            return [], SearchAttemptRecord(
+                attempt_number=attempt_number,
+                query_title=title,
+                location=location,
+                country_code=country,
+                page=page,
+                max_days_old=max_days_old,
+                status="error",
+                error_message="; ".join(errors),
+                broadening_reason=broadening_reason,
+                timestamp=timestamp,
+            )
+
+        postings = postings[: self.settings.adzuna_results_per_page]
+        logger.info(
+            "Public jobs search success: title=%r page=%d fetched=%d",
+            title,
+            page,
+            len(postings),
+        )
+        return postings, SearchAttemptRecord(
+            attempt_number=attempt_number,
+            query_title=title,
+            location=location,
+            country_code=country,
+            page=page,
+            max_days_old=max_days_old,
+            api_reported_count=len(postings),
+            fetched_count=len(postings),
+            new_unique_count=len(postings),
+            status="ok",
+            broadening_reason=broadening_reason,
+            timestamp=timestamp,
+        )
+
+    def _search_demo_jobs(
+        self,
+        *,
+        title: str,
+        location: str,
+        country: str,
+        page: int,
+        max_days_old: int,
+        attempt_number: int,
+        broadening_reason: str | None,
+    ) -> tuple[list[JobPosting], SearchAttemptRecord]:
+        """Synthetic demo mode returning realistic postings for any role/location."""
+        now = datetime.now(UTC)
+        timestamp = now.isoformat()
+        if page > 1:
+            return [], SearchAttemptRecord(
+                attempt_number=attempt_number,
+                query_title=title,
+                location=location,
+                country_code=country,
+                page=page,
+                max_days_old=max_days_old,
+                api_reported_count=18,
+                fetched_count=0,
+                new_unique_count=0,
+                status="ok",
+                broadening_reason=broadening_reason,
+                timestamp=timestamp,
+            )
+
+        currency = COUNTRY_DEFAULT_CURRENCY.get(country, "USD")
+        base_salary_map = {
+            "INR": (900_000.0, 1_800_000.0),
+            "GBP": (55_000.0, 95_000.0),
+            "EUR": (55_000.0, 90_000.0),
+            "CAD": (95_000.0, 150_000.0),
+            "AUD": (105_000.0, 165_000.0),
+            "SGD": (80_000.0, 140_000.0),
+        }
+        base_low, base_high = base_salary_map.get(currency, (95_000.0, 155_000.0))
+        loc_display = location or country.upper()
+
+        employers = [
+            "Apex Cloud Systems",
+            "Northstar Analytics",
+            "Vanguard Tech Labs",
+            "BluePeak Software",
+            "Meridian Data Corp",
+            "Cobalt Digital",
+            "Stratos AI",
+            "Horizon Platforms",
+            "Vertex Systems",
+            "LumenWorks",
+            "Crescent FinTech",
+            "PulseGrid Technologies",
+            "Atlas Engineering",
+            "Kestrel Insights",
+            "Nimbus Interactive",
+            "Silverline Solutions",
+            "QuantumEdge",
+            "HarborTech",
+        ]
+        skill_sets = [
+            ("Python", "SQL", "AWS", "Docker"),
+            ("Python", "FastAPI", "PostgreSQL", "Kubernetes"),
+            ("SQL", "Tableau", "Python", "dbt"),
+            ("TypeScript", "React", "Node.js", "AWS"),
+            ("Python", "Spark", "Snowflake", "Airflow"),
+            ("SQL", "Power BI", "Excel", "Python"),
+            ("Java", "Spring Boot", "Kafka", "Docker"),
+            ("Go", "Kubernetes", "Terraform", "GCP"),
+            ("Python", "LangChain", "PostgreSQL", "FastAPI"),
+        ]
+
+        postings: list[JobPosting] = []
+        for idx, employer in enumerate(employers):
+            skills = skill_sets[idx % len(skill_sets)]
+            has_salary = idx < 12  # ~67% salary disclosure rate
+            factor = 0.85 + (idx % 6) * 0.07
+            s_min = round(base_low * factor, -2) if has_salary else None
+            s_max = round(base_high * factor, -2) if has_salary else None
+            days_ago = idx % min(max_days_old, 21)
+            posted_at = (now - timedelta(days=days_ago)).isoformat()
+            variant_prefix = "" if idx % 3 == 0 else ("Senior " if idx % 3 == 1 else "Lead ")
+            job_title = (
+                title
+                if title.lower().startswith(("senior", "lead", "junior"))
+                else f"{variant_prefix}{title}"
+            )
+
+            postings.append(
+                JobPosting(
+                    posting_id=f"demo:{country}:{idx + 1}",
+                    title=job_title,
+                    employer=employer,
+                    location=loc_display,
+                    country=country,
+                    description=(
+                        f"Demo posting for {job_title} at {employer} in {loc_display}. "
+                        f"Core requirements include {skills[0]}, {skills[1]}, and {skills[2]}. "
+                        f"Experience with {skills[3]} and cross-functional collaboration is preferred."
+                    ),
+                    posting_date=posted_at,
+                    salary_min=s_min,
+                    salary_max=s_max,
+                    salary_currency=currency if has_salary else None,
+                    salary_period="annual" if has_salary else "unknown",
+                    salary_is_predicted=False,
+                    employment_type="full_time",
+                    source_url=f"https://example.com/demo/{country}/{idx + 1}",
+                    source_provider="demo",
+                    collected_at=timestamp,
+                    query_tag=title,
+                )
+            )
+
+        logger.info(
+            "Demo jobs search success: title=%r location=%r fetched=%d",
+            title,
+            loc_display,
+            len(postings),
+        )
+        return postings, SearchAttemptRecord(
+            attempt_number=attempt_number,
+            query_title=title,
+            location=location,
+            country_code=country,
+            page=page,
+            max_days_old=max_days_old,
+            api_reported_count=len(postings),
+            fetched_count=len(postings),
+            new_unique_count=len(postings),
+            status="ok",
+            broadening_reason=broadening_reason,
+            timestamp=timestamp,
+        )
 
 
 def build_search_jobs_tool(

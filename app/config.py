@@ -72,6 +72,9 @@ class Settings(BaseSettings):
     google_api_key: SecretStr | None = Field(default=None)
     llm_temperature: float = Field(default=0.0, ge=0.0, le=1.0)
 
+    # Job Provider ("adzuna" or "public" for no-key Remotive + Arbeitnow fallback)
+    job_provider: str = Field(default="adzuna")
+
     # Adzuna API settings
     adzuna_app_id: SecretStr | None = Field(default=None)
     adzuna_app_key: SecretStr | None = Field(default=None)
